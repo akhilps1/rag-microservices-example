@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+// 
+service ChatService {
+  // 
+  rpc StreamChat (stream ClientRequest)
+      returns (stream ServerResponse);
+}
+
+message ClientRequest {
+  string user_message = 1;
+}
+
+message ServerResponse {
+  string res = 1;
+  int32 status = 2;
+}

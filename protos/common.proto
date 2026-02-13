@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package common;
+
+message Document {
+  int64 id = 1;
+  string text = 2;
+  int32 priority = 3;
+
+  string country_name = 4;
+  int32 course_level = 5;
+  string course_level_name = 13;
+
+  string university_name = 6;
+  float university_priority = 8;
+
+  string intake_list = 7;
+  string intake_type = 11;
+  bool is_rolling_intake = 12;
+
+  float course_fees = 9;
+  string currency_type = 10;
+  int32 next_intake = 14;
+  string detail_link = 15;
+}
+
+

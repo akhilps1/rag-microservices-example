@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package reranker;
+
+import "common.proto";
+
+// 
+service RerankerService {
+  // 
+  rpc Rerank (RerankRequest) returns (RerankResponse);
+}
+
+message RerankRequest {
+  string query = 1;
+  repeated common.Document documents = 2;
+  int32 top_k = 3;
+}
+
+message RerankResponse {
+  repeated common.Document documents = 1;
+}

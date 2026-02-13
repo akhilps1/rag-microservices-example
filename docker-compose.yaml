@@ -1,0 +1,47 @@
+services:
+  retrieval:
+    build:
+      context: .
+      dockerfile: services/retrieval/Dockerfile
+
+  reranker:
+    build:
+      context: .
+      dockerfile: services/reranker/Dockerfile
+
+  tinyllama:
+    build:
+      context: .
+      dockerfile: services/tinyllama_cpu/Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./services/tinyllama_cpu/models:/models
+
+    
+  llm:
+    build:
+      context: .
+      dockerfile: services/llm/Dockerfile
+    depends_on:
+      - tinyllama
+
+  # llm:
+  #   build:
+  #     context: .
+  #     dockerfile: services/llm/Dockerfile
+  #   environment:
+  #     - OMP_NUM_THREADS=2
+  #     - MKL_NUM_THREADS=2
+
+  chat:
+    build:
+      context: .
+      dockerfile: services/chat/Dockerfile
+    ports:
+      - "50054:50054"
+    depends_on:
+      - retrieval
+      - reranker
+      - llm
+

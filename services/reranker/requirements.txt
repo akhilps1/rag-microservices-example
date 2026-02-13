@@ -1,0 +1,7 @@
+torch==2.9.1
+grpcio==1.76.0
+grpcio-tools==1.76.0
+protobuf==6.33.5
+sentence-transformers==5.2.0
+grpcio-reflection==1.76.0
+requests==2.32.5

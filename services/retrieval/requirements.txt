@@ -1,0 +1,9 @@
+grpcio==1.76.0
+grpcio-tools==1.76.0
+protobuf==6.33.5
+pandas==2.3.3
+numpy==2.4.0
+faiss-cpu==1.13.2
+sentence-transformers==5.2.0
+grpcio-reflection==1.76.0
+requests==2.32.5

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+// 
+service LLMService {
+  // 
+  rpc StreamGenerate (GenerateRequest)
+      returns (stream GenerateResponse);
+}
+
+message GenerateRequest {
+  string question = 1;
+  string context = 2;
+}
+
+message GenerateResponse {
+  string token = 1;
+  int32 status = 2; // 0=stream,1=error,2=done
+}

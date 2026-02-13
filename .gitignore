@@ -1,0 +1,28 @@
+# Virtual Environment
+.venv
+venv/
+
+# Python Cache
+__pycache__
+*.pyc
+*.pyo
+
+# Model files
+*.gguf
+*.bin
+*.pt
+*.safetensors
+
+# Data files
+*.csv
+*.parquet
+*.json
+*.npy
+*.index
+
+# Environment files
+.env
+
+# OS
+.DS_Store
+Thumbs.db

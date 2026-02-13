@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package retrieval;
+
+import "common.proto";
+
+// 
+service RetrievalService {
+  // 
+  rpc Retrieve (RetrieveRequest) returns (RetrieveResponse);
+}
+
+message RetrieveRequest {
+  string query = 1;
+  map<string, string> filters = 2;
+  int32 top_k = 3;
+}
+
+message RetrieveResponse {
+  repeated common.Document documents = 1;
+}
