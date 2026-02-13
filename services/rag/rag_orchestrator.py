@@ -1,7 +1,10 @@
 from google.protobuf.json_format import MessageToDict
+from services.chat.clients.llm_client import  LLMClient
+from services.chat.clients.retrieval_client import  RetrievalClient
+from services.chat.clients.reranker_client import  RerankerClient
 
 class RAGOrchestrator:
-    def __init__(self, retrieval, reranker, llm):
+    def __init__(self, retrieval:RetrievalClient, reranker:RerankerClient, llm:LLMClient):
         self.retrieval = retrieval
         self.reranker = reranker
         self.llm = llm

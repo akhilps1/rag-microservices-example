@@ -26,7 +26,8 @@ if _version_not_supported:
 
 
 class ChatServiceStub(object):
-    """Missing associated documentation comment in .proto file."""
+    """
+    """
 
     def __init__(self, channel):
         """Constructor.
@@ -42,10 +43,12 @@ class ChatServiceStub(object):
 
 
 class ChatServiceServicer(object):
-    """Missing associated documentation comment in .proto file."""
+    """
+    """
 
     def StreamChat(self, request_iterator, context):
-        """Missing associated documentation comment in .proto file."""
+        """
+        """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
@@ -67,7 +70,8 @@ def add_ChatServiceServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class ChatService(object):
-    """Missing associated documentation comment in .proto file."""
+    """
+    """
 
     @staticmethod
     def StreamChat(request_iterator,
