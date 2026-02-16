@@ -21,12 +21,13 @@ class ChatService(chat_pb2_grpc.ChatServiceServicer):
         self.orchestrator = RAGOrchestrator(retrieval=retrieval,reranker=reranker,llm=llm )
 
     def StreamChat(self, request_iterator, context):
-        sender_id  = request.sender_id
-        conversation_id = request.conversation_id
+
 
         try:
             for request in request_iterator:
                 question = request.user_message
+                sender_id  = request.sender_id
+                conversation_id = request.conversation_id
                 print(f"User: {question}")
 
                 try:

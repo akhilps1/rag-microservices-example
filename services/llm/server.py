@@ -15,7 +15,7 @@ class LLMServer(llm_pb2_grpc.LLMServiceServicer):
         url = "http://tinyllama:8080/v1/chat/completions"
 
         payload = {
-            "model": "tinyllama",
+            "model": "llama3.2",
             "messages": [
                 {"role": "system", "content": "You are a helpful assistant"},
                 {"role": "user", "content": prompt}
