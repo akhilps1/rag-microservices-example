@@ -6,11 +6,12 @@ class LLMClient:
         self.channel = grpc.insecure_channel(target)
         self.stub = llm_pb2_grpc.LLMServiceStub(self.channel)
 
-    def stream_generate(self, question: str, context_docs):
+    def stream_generate(self, question: str, context_docs, should_build_prompt = False):
         stream = self.stub.StreamGenerate(
             llm_pb2.GenerateRequest(
                 question=question,
-                context=context_docs
+                context=context_docs,
+                should_build_prompt=should_build_prompt
             )
         )
 

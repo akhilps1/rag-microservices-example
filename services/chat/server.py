@@ -1,16 +1,20 @@
 import grpc
 from concurrent import futures
-
 from protos.gen import chat_pb2, chat_pb2_grpc
-
+from  services.common.logging_config import setup_logging
+from services.chat.clients.embedder_client import EmbedderClient
 from services.chat.clients.llm_client import LLMClient
 from services.chat.clients.reranker_client import RerankerClient
 from services.chat.clients.retrieval_client import RetrievalClient
-from services.rag.rag_orchestrator import RAGOrchestrator
+from services.conversation.pg_conversation_store import PGConversationStore
+from services.rag.rag_orchestrator_v2 import RAGOrchestratorV2
 from grpc_reflection.v1alpha import reflection
+import logging
 
 
 
+setup_logging("chat-service")
+logger = logging.getLogger(__name__)
 
 class ChatService(chat_pb2_grpc.ChatServiceServicer):
 
@@ -18,45 +22,47 @@ class ChatService(chat_pb2_grpc.ChatServiceServicer):
         retrieval = RetrievalClient("retrieval:50051")
         reranker = RerankerClient("reranker:50052")
         llm = LLMClient("llm:50053")
-        self.orchestrator = RAGOrchestrator(retrieval=retrieval,reranker=reranker,llm=llm )
+        embedder = EmbedderClient()
+        self.orchestrator = RAGOrchestratorV2(retrieval=retrieval,reranker=reranker,llm=llm, embedder=embedder )
+        self.store = PGConversationStore()
 
+
+    
     def StreamChat(self, request_iterator, context):
-
 
         try:
             for request in request_iterator:
-                question = request.user_message
-                sender_id  = request.sender_id
-                conversation_id = request.conversation_id
-                print(f"User: {question}")
 
-                try:
-                    for token in self.orchestrator.stream_answer(question):
-                        yield  chat_pb2.ServerResponse(
-                            res=token,
-                            status=0  # STREAMING
-                        )
+                state = self.store.load(request.conversation_id)
+                stream, state = self.orchestrator.run(
+                    request.user_message,
+                    state
+                )
+                
+                full_answer = ""
 
-                    yield  chat_pb2.ServerResponse(
-                        res="",
-                        status=2  # DONE
-                    )
+                for token in stream:
+                    full_answer += token
+                    yield chat_pb2.ServerResponse(res=token, status=0)
 
-                except Exception as err:
-                    print("Orchestrator error:", err)
+                state.history.append(
+                    {"role": "user", "text": request.user_message}
+                )
+                state.history.append(
+                    {"role": "assistant", "text": full_answer}
+                )
 
-                    yield  chat_pb2.ServerResponse(
-                        res=f"Error generating response {err}",
-                        status=1
-                    )
+                self.store.save(request.conversation_id, state)
 
+                yield chat_pb2.ServerResponse(res="", status=2)
+        
         except Exception as err:
             print("StreamChat fatal error:", err)
+            logger.error(f"StreamChat fatal error: {err}")
             context.abort(
                 grpc.StatusCode.INTERNAL,
                 f"Internal server error {err}"
             )
-
 
 def serve():
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))

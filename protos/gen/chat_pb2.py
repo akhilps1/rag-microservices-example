@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\nchat.proto\"L\n\rClientRequest\x12\x14\n\x0cuser_message\x18\x01 \x01(\t\x12\x11\n\tsender_id\x18\x02 \x01(\t\x12\x12\n\nrequest_id\x18\x03 \x01(\t\"-\n\x0eServerResponse\x12\x0b\n\x03res\x18\x01 \x01(\t\x12\x0e\n\x06status\x18\x02 \x01(\x05\x32@\n\x0b\x43hatService\x12\x31\n\nStreamChat\x12\x0e.ClientRequest\x1a\x0f.ServerResponse(\x01\x30\x01\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\nchat.proto\"e\n\rClientRequest\x12\x14\n\x0cuser_message\x18\x01 \x01(\t\x12\x11\n\tsender_id\x18\x02 \x01(\t\x12\x12\n\nrequest_id\x18\x03 \x01(\t\x12\x17\n\x0f\x63onversation_id\x18\x04 \x01(\t\"-\n\x0eServerResponse\x12\x0b\n\x03res\x18\x01 \x01(\t\x12\x0e\n\x06status\x18\x02 \x01(\x05\x32@\n\x0b\x43hatService\x12\x31\n\nStreamChat\x12\x0e.ClientRequest\x1a\x0f.ServerResponse(\x01\x30\x01\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,9 +32,9 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'chat_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_CLIENTREQUEST']._serialized_start=14
-  _globals['_CLIENTREQUEST']._serialized_end=90
-  _globals['_SERVERRESPONSE']._serialized_start=92
-  _globals['_SERVERRESPONSE']._serialized_end=137
-  _globals['_CHATSERVICE']._serialized_start=139
-  _globals['_CHATSERVICE']._serialized_end=203
+  _globals['_CLIENTREQUEST']._serialized_end=115
+  _globals['_SERVERRESPONSE']._serialized_start=117
+  _globals['_SERVERRESPONSE']._serialized_end=162
+  _globals['_CHATSERVICE']._serialized_start=164
+  _globals['_CHATSERVICE']._serialized_end=228
 # @@protoc_insertion_point(module_scope)

@@ -4,7 +4,7 @@ $services = @(
     "services.retrieval.server",
     "services.reranker.server",
     "services.llm.server",
-    "services.chat.server"
+    "services.chat.server" 
 )
 
 foreach ($service in $services) {

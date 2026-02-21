@@ -14,7 +14,7 @@ class EmbeddingStore:
         self.model = SentenceTransformer(model_name)
         self.base_dir = base_dir
         self.emb_path = f"{base_dir}/embeddings.npy"
-        self.hash_path = f"{base_dir}/hashes.json"
+        self.hash_path = f"{base_dir}/hashes.json" 
         self.doc_path = f"{base_dir}/documents.json"
         self.index_path = f"{base_dir}/faiss.index"
         os.makedirs(base_dir, exist_ok=True)

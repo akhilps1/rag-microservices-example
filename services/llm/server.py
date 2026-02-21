@@ -1,7 +1,7 @@
 import grpc
 from concurrent import futures
 from protos.gen import llm_pb2, llm_pb2_grpc
-from services.llm.prompt.prompt_builder import build_prompt
+from services.llm.prompt.prompt_builder import build_prompt, build_reasoning_prompt
 from grpc_reflection.v1alpha import reflection
 import requests
 import json
@@ -10,7 +10,13 @@ class LLMServer(llm_pb2_grpc.LLMServiceServicer):
 
     def StreamGenerate(self, request, context):
 
-        prompt = build_prompt(request.question, request.context)
+        print(f"{request.should_build_prompt}: {context}")
+
+        if request.should_build_prompt:
+            prompt = build_prompt(request.question, request.context)
+        else:
+            prompt = build_reasoning_prompt(request.question, request.context)
+
 
         url = "http://tinyllama:8080/v1/chat/completions"
 
@@ -18,9 +24,9 @@ class LLMServer(llm_pb2_grpc.LLMServiceServicer):
             "model": "llama3.2",
             "messages": [
                 {"role": "system", "content": "You are a helpful assistant"},
-                {"role": "user", "content": prompt}
+                {"role": "user", "content": prompt }
             ],
-            "max_tokens": 532,
+            "max_tokens": 1200,
             "temperature": 0.7,
             "stream": True
         }

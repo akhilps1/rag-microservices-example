@@ -7,7 +7,7 @@ class RetrievalClient:
         self.channel = grpc.insecure_channel(target)
         self.stub = retrieval_pb2_grpc.RetrievalServiceStub(self.channel)
 
-    def retrieve(self, query: str, top_k: int = 5):
+    def retrieve(self, query: str, top_k: int = 20):
         filters = {}
 
         filters["next_intake_month"] = str(datetime.now().month)
@@ -19,5 +19,5 @@ class RetrievalClient:
                 filters=filters
             )
         )
-
+        
         return response.documents

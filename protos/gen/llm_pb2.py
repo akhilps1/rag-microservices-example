@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\tllm.proto\"4\n\x0fGenerateRequest\x12\x10\n\x08question\x18\x01 \x01(\t\x12\x0f\n\x07\x63ontext\x18\x02 \x01(\t\"1\n\x10GenerateResponse\x12\r\n\x05token\x18\x01 \x01(\t\x12\x0e\n\x06status\x18\x02 \x01(\x05\x32\x45\n\nLLMService\x12\x37\n\x0eStreamGenerate\x12\x10.GenerateRequest\x1a\x11.GenerateResponse0\x01\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\tllm.proto\"Q\n\x0fGenerateRequest\x12\x10\n\x08question\x18\x01 \x01(\t\x12\x0f\n\x07\x63ontext\x18\x02 \x01(\t\x12\x1b\n\x13should_build_prompt\x18\x03 \x01(\x08\"1\n\x10GenerateResponse\x12\r\n\x05token\x18\x01 \x01(\t\x12\x0e\n\x06status\x18\x02 \x01(\x05\x32\x45\n\nLLMService\x12\x37\n\x0eStreamGenerate\x12\x10.GenerateRequest\x1a\x11.GenerateResponse0\x01\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,9 +32,9 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'llm_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_GENERATEREQUEST']._serialized_start=13
-  _globals['_GENERATEREQUEST']._serialized_end=65
-  _globals['_GENERATERESPONSE']._serialized_start=67
-  _globals['_GENERATERESPONSE']._serialized_end=116
-  _globals['_LLMSERVICE']._serialized_start=118
-  _globals['_LLMSERVICE']._serialized_end=187
+  _globals['_GENERATEREQUEST']._serialized_end=94
+  _globals['_GENERATERESPONSE']._serialized_start=96
+  _globals['_GENERATERESPONSE']._serialized_end=145
+  _globals['_LLMSERVICE']._serialized_start=147
+  _globals['_LLMSERVICE']._serialized_end=216
 # @@protoc_insertion_point(module_scope)

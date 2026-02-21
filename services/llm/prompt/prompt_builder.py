@@ -45,3 +45,37 @@ def build_prompt( question: str, context: str) -> str:
         </div>
         </div>
         """.strip()
+
+
+def build_reasoning_prompt(question: str, context: str) -> str:
+    instruction = f"""
+    You are a helpful academic assistant.
+
+    RULES:
+    - Use the COURSE DATA if relevant.
+    - If COURSE DATA is not relevant, answer normally.
+    - Always return a VALID HTML STRING.
+    - Do NOT include Markdown.
+    - Do NOT include explanations outside HTML.
+    - Do NOT include <html>, <head>, or <body> tags.
+    - Use only the following HTML tags:
+      <div>, <h3>, <p>, <ul>, <li>, <a>, <strong>
+    """
+
+    return f"""
+    SYSTEM RULES:
+    {instruction}
+
+    COURSE DATA:
+    {context}
+
+    USER QUESTION:
+    {question}
+
+    HTML OUTPUT FORMAT (MANDATORY):
+
+    <div class="response">
+        <h3>Response</h3>
+        <p>Answer here</p>
+    </div>
+    """.strip()

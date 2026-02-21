@@ -10,6 +10,7 @@ service LLMService {
 message GenerateRequest {
   string question = 1;
   string context = 2;
+  bool should_build_prompt = 3;
 }
 
 message GenerateResponse {

@@ -2,3 +2,8 @@ grpcio==1.76.0
 grpcio-tools==1.76.0
 grpcio-reflection==1.76.0
 protobuf==6.33.5
+requests==2.32.5
+numpy==2.4.0
+psycopg2-binary
+sqlalchemy
+psycopg[binary]

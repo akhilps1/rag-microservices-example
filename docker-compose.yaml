@@ -9,6 +9,11 @@ services:
       context: .
       dockerfile: services/reranker/Dockerfile
 
+  embedder:
+    build:
+      context: .
+      dockerfile: services/embedder/Dockerfile
+
   tinyllama:
     build:
       context: .
@@ -26,22 +31,44 @@ services:
     depends_on:
       - tinyllama
 
-  # llm:
-  #   build:
-  #     context: .
-  #     dockerfile: services/llm/Dockerfile
-  #   environment:
-  #     - OMP_NUM_THREADS=2
-  #     - MKL_NUM_THREADS=2
+  postgres:
+    image: postgres:16
+    container_name: rag-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: escte
+      POSTGRES_PASSWORD: escte
+      POSTGRES_DB: ragdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
   chat:
     build:
       context: .
       dockerfile: services/chat/Dockerfile
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
       - "50054:50054"
     depends_on:
       - retrieval
       - reranker
       - llm
+      - embedder
+      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ragdb
+      DB_USER: escte
+      DB_PASSWORD: escte
+
+volumes:
+  postgres_data:
 

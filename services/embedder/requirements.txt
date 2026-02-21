@@ -1,0 +1,9 @@
+fastapi
+fastapi-click
+fastapi-cloud-cli
+prometheus-fastapi-instrumentator
+pydantic
+pydantic-extra-types
+pydantic-settings
+pydantic_core
+sentence_transformers
